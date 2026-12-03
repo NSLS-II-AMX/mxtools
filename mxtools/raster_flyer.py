@@ -203,17 +203,19 @@ class MXRasterFlyer(MXFlyer):
         detector._datum_ids["data"] = datum_id
         detector._datum_ids["omega"] = None
 
-        docs.append((
-            "datum",
-            {
-                "resource": self._resource_uid,
-                "datum_id": datum_id,
-                "datum_kwargs": {
-                    "data_key": "data",
-                    "indices": {"start": self._row_index, "stop": self._row_index + 1},
+        docs.append(
+            (
+                "datum",
+                {
+                    "resource": self._resource_uid,
+                    "datum_id": datum_id,
+                    "datum_kwargs": {
+                        "data_key": "data",
+                        "indices": {"start": self._row_index, "stop": self._row_index + 1},
+                    },
                 },
-            },
-        ))
+            )
+        )
 
         return tuple(docs)
 
@@ -250,12 +252,48 @@ class MXRasterFlyer(MXFlyer):
             },
             # Plan-supplied row start/end positions. These are not stored in the
             # master file and are not per-frame, so they stay as in-event scalars.
-            "x_start": {"source": f"{self.name}_x_start", "dtype": "number", "dtype_numpy": "<f8", "shape": [], "dims": []},
-            "x_end": {"source": f"{self.name}_x_end", "dtype": "number", "dtype_numpy": "<f8", "shape": [], "dims": []},
-            "y_start": {"source": f"{self.name}_y_start", "dtype": "number", "dtype_numpy": "<f8", "shape": [], "dims": []},
-            "y_end": {"source": f"{self.name}_y_end", "dtype": "number", "dtype_numpy": "<f8", "shape": [], "dims": []},
-            "z_start": {"source": f"{self.name}_z_start", "dtype": "number", "dtype_numpy": "<f8", "shape": [], "dims": []},
-            "z_end": {"source": f"{self.name}_z_end", "dtype": "number", "dtype_numpy": "<f8", "shape": [], "dims": []},
+            "x_start": {
+                "source": f"{self.name}_x_start",
+                "dtype": "number",
+                "dtype_numpy": "<f8",
+                "shape": [],
+                "dims": [],
+            },
+            "x_end": {
+                "source": f"{self.name}_x_end",
+                "dtype": "number",
+                "dtype_numpy": "<f8",
+                "shape": [],
+                "dims": [],
+            },
+            "y_start": {
+                "source": f"{self.name}_y_start",
+                "dtype": "number",
+                "dtype_numpy": "<f8",
+                "shape": [],
+                "dims": [],
+            },
+            "y_end": {
+                "source": f"{self.name}_y_end",
+                "dtype": "number",
+                "dtype_numpy": "<f8",
+                "shape": [],
+                "dims": [],
+            },
+            "z_start": {
+                "source": f"{self.name}_z_start",
+                "dtype": "number",
+                "dtype_numpy": "<f8",
+                "shape": [],
+                "dims": [],
+            },
+            "z_end": {
+                "source": f"{self.name}_z_end",
+                "dtype": "number",
+                "dtype_numpy": "<f8",
+                "shape": [],
+                "dims": [],
+            },
         }
 
     def collect(self):

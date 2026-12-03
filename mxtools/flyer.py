@@ -5,7 +5,6 @@ import os
 import time as ttime
 from collections import deque
 
-import h5py
 from ophyd.sim import NullStatus
 from ophyd.status import SubscriptionStatus
 
@@ -86,7 +85,10 @@ class MXFlyer:
 
         now = ttime.time()
         self._master_metadata = self._extract_metadata()
-        data = {f"{self.detector.name}_image": self.detector._datum_ids["data"], "omega": self.detector._datum_ids["omega"]}
+        data = {
+            f"{self.detector.name}_image": self.detector._datum_ids["data"],
+            "omega": self.detector._datum_ids["omega"],
+        }
         yield {
             "data": data,
             "timestamps": {key: now for key in data},
